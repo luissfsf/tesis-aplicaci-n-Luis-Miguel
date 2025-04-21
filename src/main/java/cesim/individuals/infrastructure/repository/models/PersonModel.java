@@ -50,4 +50,12 @@ public class PersonModel {
 
     private PersonModel.Status status;
 
+    public Person getResource() {
+        return resource;
+    }
+
+    public void setResource(Person resource){
+        this.resource = resource;
+    }
+
 }

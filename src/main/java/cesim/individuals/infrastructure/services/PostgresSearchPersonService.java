@@ -4,8 +4,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
-import cesim.individuals.domain.entities.CodeSystem;
-import cesim.individuals.domain.usecases.dependencies.SearchCodeSystemService;
+import cesim.individuals.domain.usecases.dependencies.SearchPersonService;
 import cesim.individuals.domain.utils.Page;
 import cesim.individuals.domain.utils.Pageable;
 import cesim.individuals.infrastructure.repository.PersonRepository;
@@ -16,13 +15,15 @@ import lombok.RequiredArgsConstructor;
 
 import org.springframework.data.domain.PageRequest;
 
+import cesim.individuals.domain.entities.Person;
+
 @Service
 @RequiredArgsConstructor
-public class PostgresSearchCodeSystemService implements SearchCodeSystemService {
-        final PersonRepository codeSystemRepository;
+public class PostgresSearchPersonService implements SearchPersonService {
+        final PersonRepository personRepository;
 
         @Override
-        public Page<CodeSystem> search(Pageable pageable, String query) {
+        public Page<Person> search(Pageable pageable, String query) {
 
                 // Create base specification
                 Specification<PersonModel> spec = Specification.where(null);
@@ -36,7 +37,7 @@ public class PostgresSearchCodeSystemService implements SearchCodeSystemService 
                                 pageable.sortDirection().equals("asc") ? Sort.Direction.ASC : Sort.Direction.DESC,
                                 pageable.sortBy());
 
-                var results = codeSystemRepository.findAll(spec, PageRequest.of(
+                var results = personRepository.findAll(spec, PageRequest.of(
                                 pageable.page(),
                                 pageable.size(),
                                 sort));
