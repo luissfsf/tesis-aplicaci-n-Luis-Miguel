@@ -2,9 +2,6 @@ package cesim.individuals.presentation;
 
 import org.springframework.web.bind.annotation.RestController;
 
-import cesim.individuals.domain.usecases.CreatePersonUsecase;
-import cesim.individuals.domain.usecases.SearchPersonUsecase;
-import cesim.individuals.domain.usecases.UpdatePersonUsecase;
 import cesim.individuals.domain.utils.Page;
 import cesim.individuals.domain.utils.Pageable;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -21,8 +18,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import cesim.individuals.domain.entities.CodeSystem;
 import cesim.individuals.domain.entities.Person;
-import cesim.individuals.domain.usecases.DeletePersonUsecase;
-import cesim.individuals.domain.usecases.GetPersonByIdUsecase;
+import cesim.individuals.domain.usecases.person.CreatePersonUsecase;
+import cesim.individuals.domain.usecases.person.DeletePersonUsecase;
+import cesim.individuals.domain.usecases.person.GetPersonByIdUsecase;
+import cesim.individuals.domain.usecases.person.SearchPersonUsecase;
+import cesim.individuals.domain.usecases.person.UpdatePersonUsecase;
 
 @RestController
 @Tag(
