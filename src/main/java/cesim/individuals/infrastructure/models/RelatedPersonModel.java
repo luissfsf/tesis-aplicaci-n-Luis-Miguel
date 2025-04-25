@@ -1,4 +1,4 @@
-package cesim.individuals.infrastructure.repository.models;
+package cesim.individuals.infrastructure.models;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -11,11 +11,9 @@ import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 import org.springframework.data.annotation.CreatedDate;
 
-import cesim.individuals.domain.entities.Person;
-
 import java.time.LocalDateTime;
 
-import cesim.individuals.domain.entities.Practitioner;
+import cesim.individuals.domain.entities.RelatedPerson;
 
 @Getter
 @Setter
@@ -23,12 +21,14 @@ import cesim.individuals.domain.entities.Practitioner;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "practitioners")
-public class PractitionerModel {
+@Table(name = "related_persons")
+public class RelatedPersonModel {
+
     public enum Type {
         SYSTEM,
         VALUESET
     }
+
     public enum Status {
         DRAFT,
         ACTIVE,
@@ -41,19 +41,21 @@ public class PractitionerModel {
 
     @CreatedDate
     private LocalDateTime timestamp;
-    
-    private PractitionerModel.Type type;
+
+    private RelatedPersonModel.Type type;
 
     @Column(columnDefinition = "jsonb")
     @JdbcTypeCode(SqlTypes.JSON)
-    private Practitioner resource;
+    private RelatedPerson resource;
 
-    private PractitionerModel.Status status;
+    private RelatedPersonModel.Status status;
 
-    public Practitioner getResource() {
+    public RelatedPerson getResource() {
         return resource;
     }
-    public void setResource(Practitioner resource){
+
+    public void setResource(RelatedPerson resource){
         this.resource = resource;
-  }
+    }
+
 }

@@ -8,8 +8,8 @@ import cesim.individuals.domain.entities.RelatedPerson;
 import cesim.individuals.domain.usecases.relatedPerson.dependencies.SearchRelatedPersonService;
 import cesim.individuals.domain.utils.Page;
 import cesim.individuals.domain.utils.Pageable;
+import cesim.individuals.infrastructure.models.RelatedPersonModel;
 import cesim.individuals.infrastructure.repository.RelatedPersonRepository;
-import cesim.individuals.infrastructure.repository.models.RelatedPersonModel;
 import cesim.individuals.infrastructure.repository.rsql.CustomRsqlVisitor;
 import cz.jirutka.rsql.parser.RSQLParser;
 

@@ -8,8 +8,8 @@ import cesim.individuals.domain.entities.Practitioner;
 import cesim.individuals.domain.usecases.practitioner.dependencies.SearchPractitionerService;
 import cesim.individuals.domain.utils.Page;
 import cesim.individuals.domain.utils.Pageable;
+import cesim.individuals.infrastructure.models.PractitionerModel;
 import cesim.individuals.infrastructure.repository.PractitionerRepository;
-import cesim.individuals.infrastructure.repository.models.PractitionerModel;
 import cesim.individuals.infrastructure.repository.rsql.CustomRsqlVisitor;
 import cz.jirutka.rsql.parser.RSQLParser;
 

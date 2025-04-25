@@ -6,8 +6,8 @@ import org.springframework.stereotype.Service;
 
 import cesim.individuals.domain.utils.Page;
 import cesim.individuals.domain.utils.Pageable;
+import cesim.individuals.infrastructure.models.PersonModel;
 import cesim.individuals.infrastructure.repository.PersonRepository;
-import cesim.individuals.infrastructure.repository.models.PersonModel;
 import cesim.individuals.infrastructure.repository.rsql.CustomRsqlVisitor;
 import cz.jirutka.rsql.parser.RSQLParser;
 import lombok.RequiredArgsConstructor;

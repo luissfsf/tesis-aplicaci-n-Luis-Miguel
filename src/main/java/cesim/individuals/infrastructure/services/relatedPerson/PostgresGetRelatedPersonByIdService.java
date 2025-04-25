@@ -2,8 +2,8 @@ package cesim.individuals.infrastructure.services.relatedPerson;
 
 import cesim.individuals.domain.entities.RelatedPerson;
 import cesim.individuals.domain.usecases.relatedPerson.dependencies.GetRelatedPersonByIdService;
+import cesim.individuals.infrastructure.models.RelatedPersonModel;
 import cesim.individuals.infrastructure.repository.RelatedPersonRepository;
-import cesim.individuals.infrastructure.repository.models.RelatedPersonModel;
 
 import org.springframework.stereotype.Service;
 import lombok.RequiredArgsConstructor;

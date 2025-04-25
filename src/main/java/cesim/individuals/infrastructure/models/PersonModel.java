@@ -1,4 +1,4 @@
-package cesim.individuals.infrastructure.repository.models;
+package cesim.individuals.infrastructure.models;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -11,7 +11,7 @@ import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 import org.springframework.data.annotation.CreatedDate;
 
-import cesim.individuals.domain.entities.Patient;
+import cesim.individuals.domain.entities.Person;
 
 import java.time.LocalDateTime;
 
@@ -21,8 +21,8 @@ import java.time.LocalDateTime;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "patients")
-public class PatientModel {
+@Table(name = "persons")
+public class PersonModel {
 
     public enum Type {
         SYSTEM,
@@ -42,19 +42,19 @@ public class PatientModel {
     @CreatedDate
     private LocalDateTime timestamp;
 
-    private PatientModel.Type type;
+    private PersonModel.Type type;
 
     @Column(columnDefinition = "jsonb")
     @JdbcTypeCode(SqlTypes.JSON)
-    private Patient resource;
+    private Person resource;
 
-    private PatientModel.Status status;
+    private PersonModel.Status status;
 
-    public Patient getResource() {
+    public Person getResource() {
         return resource;
     }
 
-    public void setResource(Patient resource){
+    public void setResource(Person resource){
         this.resource = resource;
     }
 

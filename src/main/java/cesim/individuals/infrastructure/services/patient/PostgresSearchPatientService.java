@@ -8,8 +8,8 @@ import cesim.individuals.domain.entities.Patient;
 import cesim.individuals.domain.usecases.patient.dependencies.SearchPatientService;
 import cesim.individuals.domain.utils.Page;
 import cesim.individuals.domain.utils.Pageable;
+import cesim.individuals.infrastructure.models.PatientModel;
 import cesim.individuals.infrastructure.repository.PatientRepository;
-import cesim.individuals.infrastructure.repository.models.PatientModel;
 import cesim.individuals.infrastructure.repository.rsql.CustomRsqlVisitor;
 import cz.jirutka.rsql.parser.RSQLParser;
 

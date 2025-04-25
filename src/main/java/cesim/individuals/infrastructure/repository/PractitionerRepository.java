@@ -8,7 +8,7 @@ import org.springframework.data.repository.PagingAndSortingRepository;
 import org.springframework.data.rest.core.annotation.RepositoryRestResource;
 import org.springframework.data.rest.core.annotation.RestResource;
 
-import cesim.individuals.infrastructure.repository.models.PractitionerModel;
+import cesim.individuals.infrastructure.models.PractitionerModel;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
 @Tag(

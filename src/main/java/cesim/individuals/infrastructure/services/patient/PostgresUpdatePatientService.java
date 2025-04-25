@@ -2,8 +2,8 @@ package cesim.individuals.infrastructure.services.patient;
 
 import cesim.individuals.domain.entities.Patient;
 import cesim.individuals.domain.usecases.patient.dependencies.UpdatePatientService;
+import cesim.individuals.infrastructure.models.PatientModel;
 import cesim.individuals.infrastructure.repository.PatientRepository;
-import cesim.individuals.infrastructure.repository.models.PatientModel;
 
 import org.springframework.stereotype.Service;
 import lombok.RequiredArgsConstructor;

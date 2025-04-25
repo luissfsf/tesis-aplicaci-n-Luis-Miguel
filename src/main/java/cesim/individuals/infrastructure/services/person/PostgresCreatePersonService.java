@@ -1,8 +1,8 @@
 package cesim.individuals.infrastructure.services.person;
 
 import cesim.individuals.domain.entities.Person;
+import cesim.individuals.infrastructure.models.PersonModel;
 import cesim.individuals.infrastructure.repository.PersonRepository;
-import cesim.individuals.infrastructure.repository.models.PersonModel;
 
 public class PostgresCreatePersonService {
     final PersonRepository personRepository;
