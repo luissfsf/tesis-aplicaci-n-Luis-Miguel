@@ -3,6 +3,7 @@ package cesim.individuals.domain.usecases.person;
 import java.util.concurrent.CompletableFuture;
 
 import cesim.individuals.domain.entities.Person;
+import cesim.individuals.domain.usecases.Usecase;
 import cesim.individuals.domain.usecases.person.dependencies.UpdatePersonService;
 
 public class UpdatePersonUsecase implements Usecase<UpdatePersonUsecase.Input, UpdatePersonUsecase.Output> {

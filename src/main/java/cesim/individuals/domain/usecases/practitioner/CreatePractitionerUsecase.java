@@ -3,6 +3,7 @@ package cesim.individuals.domain.usecases.practitioner;
 import java.util.concurrent.CompletableFuture;
 
 import cesim.individuals.domain.entities.Practitioner;
+import cesim.individuals.domain.usecases.Usecase;
 import cesim.individuals.domain.usecases.practitioner.dependencies.CreatePractitionerService;
 
 public class CreatePractitionerUsecase implements Usecase<CreatePractitionerUsecase.Input, CreatePractitionerUsecase.Output> {

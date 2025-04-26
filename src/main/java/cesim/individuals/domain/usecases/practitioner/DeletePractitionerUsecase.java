@@ -2,7 +2,7 @@ package cesim.individuals.domain.usecases.practitioner;
 
 import java.util.concurrent.CompletableFuture;
 
-
+import cesim.individuals.domain.usecases.Usecase;
 import cesim.individuals.domain.usecases.practitioner.dependencies.DeletePractitionerService;
 
 public class DeletePractitionerUsecase implements Usecase<DeletePractitionerUsecase.Input, DeletePractitionerUsecase.Output> {

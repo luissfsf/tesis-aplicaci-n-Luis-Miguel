@@ -4,7 +4,7 @@ import java.util.concurrent.CompletableFuture;
 
 import cesim.individuals.domain.entities.Person;
 import cesim.individuals.domain.usecases.person.dependencies.CreatePersonService;
-
+import cesim.individuals.domain.usecases.Usecase;
 
 
     public class CreatePersonUsecase implements Usecase<CreatePersonUsecase.Input, CreatePersonUsecase.Output> {

@@ -7,6 +7,10 @@ import cesim.individuals.infrastructure.repository.PersonRepository;
 public class PostgresCreatePersonService {
     final PersonRepository personRepository;
 
+    public PostgresCreatePersonService(PersonRepository personRepository) {
+        this.personRepository = personRepository;
+    }
+
     public Person create(Person person) {
         PersonModel model = PersonModel.builder()
                 .resource(person)

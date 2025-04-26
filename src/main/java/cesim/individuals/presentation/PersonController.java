@@ -12,11 +12,11 @@ import java.util.concurrent.CompletableFuture;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import cesim.individuals.domain.entities.CodeSystem;
 import cesim.individuals.domain.entities.Person;
 import cesim.individuals.domain.usecases.person.CreatePersonUsecase;
 import cesim.individuals.domain.usecases.person.DeletePersonUsecase;
@@ -60,19 +60,19 @@ public class PersonController {
                 .thenApply(CreatePersonUsecase.Output::person);
     }
     @PatchMapping("/{id}")
-    public CompletableFuture<Person> updatePerson(UpdatePersonUsecase.Input input) {
+    public CompletableFuture<Person> updatePerson(@PathVariable String id, UpdatePersonUsecase.Input input) {
         return updatePersonUsecase
                 .execute(input)
                 .thenApply(UpdatePersonUsecase.Output::person);
     }
     @GetMapping("/{id}")
-    public CompletableFuture<Person> getPersonById(@RequestParam String id) {
+    public CompletableFuture<Person> getPersonById(@PathVariable String id) {
         return getPersonByIdUsecase
                 .execute(new GetPersonByIdUsecase.Input(id))
                 .thenApply(GetPersonByIdUsecase.Output::person);
     }
     @DeleteMapping("/{id}")
-    public CompletableFuture<String> deletePerson(@RequestParam String id) {
+    public CompletableFuture<String> deletePerson(@PathVariable String id) {
         return deletePersonUsecase
                 .execute(new DeletePersonUsecase.Input(id))
                 .thenApply(DeletePersonUsecase.Output::message);
