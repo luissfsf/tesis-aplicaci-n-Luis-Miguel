@@ -42,12 +42,14 @@ public class PersonModel {
     @CreatedDate
     private LocalDateTime timestamp;
 
+    @Enumerated(EnumType.STRING)
     private PersonModel.Type type;
 
     @Column(columnDefinition = "jsonb")
     @JdbcTypeCode(SqlTypes.JSON)
     private Person resource;
 
+    @Enumerated(EnumType.STRING)
     private PersonModel.Status status;
 
     public Person getResource() {

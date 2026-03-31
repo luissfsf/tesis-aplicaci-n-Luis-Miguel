@@ -1,43 +1,27 @@
 package cesim.individuals.domain.entities;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
+/**import java.time.LocalDateTime;*/
 import java.util.List;
 
+/**
+ * Patient representa a un paciente dentro del sistema FHIR.
+ * Esta implementación se utiliza únicamente para consultas, sin capacidades de creación o modificación.
+ */
 public record Patient(
-        String resourceType,
-        List<Identifier> identifier,
-        boolean active,
-        List<HumanName> name,
-        List<ContactPoint> telecom,
-        Patient.Gender gender,
-        LocalDate birthDate,
-        Boolean deceasedBoolean,
-        LocalDateTime deceasedDateTime,
-        List<Address> address,
-        CodeableConcept maritalStatus,
-        Boolean multipleBirthBoolean,
-        Integer multipleBirthInteger,
-        List<Attachment> photo,
-        List<Contact> contact,
-        List<Communication> communication,
-        List<Reference> generalPractitioner,
-        Reference managingOrganization,
-        List<Link> link) {
-    public enum Gender {
-        MALE("male"),
-        FEMALE("female"),
-        OTHER("other"),
-        UNKNOWN("unknown");
+    String id,
+    List<Identifier> identifiers,
+    List<Name> names,
+    String gender,      // Ej.: "male", "female", "other" o "unknown".
+    LocalDate birthDate
+) {
+    /**
+     * Identifier representa el identificador de paciente, normalmente de un sistema externo (p.ej., hospital).
+     */
+    public record Identifier(String system, String value) {}
 
-        private final String value;
-
-        Gender(String value) {
-            this.value = value;
-        }
-
-        public String getValue() {
-            return value;
-        }
-    }
+    /**
+     * Name representa la estructura del nombre de un paciente.
+     */
+    public record Name(String family, List<String> given) {}
 }
